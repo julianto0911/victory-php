@@ -1,0 +1,99 @@
+<div id="Form_ApprovePay" class="modal fade">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-success">
+                <h6 class="modal-title text-center w-100"><span id="ModalTitle_ApprovePay"></span></h6>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="PesanError_ApprovePay" class="callout callout-warning text-warning"></div>
+
+                <form autocomplete="off">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class='col-sm-4'>
+                                <label class="text-muted">Pay ID</label>
+                            </div>
+                            <div class="col-sm">
+                                <div class="form-group">
+                                    <input type="text" class="form-control form-control-sm" id="IdMaterialPayment_FormApprovePay">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class='col-sm-4'>
+                                <label class="text-muted">PO No</label>
+                            </div>
+                            <div class="col-sm">
+                                <div class="form-group">
+                                    <input type="text" class="form-control form-control-sm" id="IdPoHd_FormApprovePay">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class='col-sm-4'>
+                                <label class="text-muted">Inv/Pro No</label>
+                            </div>
+                            <div class="col-sm">
+                                <div class="form-group">
+                                    <input type="text" class="form-control form-control-sm" id="InvNo_FormApprovePay">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class='col-sm-4'>
+                                <label class="text-muted">Total Pembayaran</label>
+                            </div>
+                            <div class="col-sm">
+                                <div class="form-group">
+                                    <input type="text" class="form-control form-control-sm" id="TotalTagihan_Finance_FormApprovePay">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <input type="number" id="IdProjectDefault_FormApprovePay" readonly hidden>
+                    <input type="number" id="IdTaskHd_FormApprovePay" readonly hidden> <!-- task id bawaan -->
+                    <input type="number" id="IdSupplier_FormApprovePay" readonly hidden>
+
+                    <input type="text" id="TelegramNotif_FormApprovePay" readonly hidden>
+                    <input type="text" id="NmProject_FormApprovePay" readonly hidden>
+
+                    <input type="number" id="IdTaskHd_Finance_FormApprovePay" readonly hidden> <!-- task id from form approve -->
+
+                    <input type="text" id="TypePayment_FormApprovePay" readonly hidden>
+
+                    <input type="number" id="TotalPpn_FormApprovePay" readonly hidden>
+                    <input type="number" id="TotalPph_FormApprovePay" readonly hidden>
+                    <input type="number" id="DppCost_FormApprovePay" readonly hidden>
+                    <input type="number" id="TotalDpp_FormApprovePay" readonly hidden>
+                    <input type="number" id="Misc_FormApprovePay" readonly hidden>
+
+                    <input type="number" id="IdPpn_FormApprovePay" readonly hidden>
+                    <input type="number" id="IdPph_FormApprovePay" readonly hidden>
+
+                    <button type="reset" id="BtnReset_ApprovePay"></button>
+
+                    <div class="modal-footer">
+                        <div id="Loading_ApprovePay">
+                            <b class='small'><img src="<?php echo IMAGES_BASE_PATH; ?>/loader.gif" style="width: 70px; height: 30px;"></b>
+                        </div>
+
+                        <button type="button" id="BtnSave_RejectPay" class="btn btn-danger btn-sm col-2">Reject</button>
+                        <button type="button" id="BtnClose_ApprovePay" class="btn btn-secondary btn-sm col-2" data-dismiss="modal">Cancel</button>
+                        <button type="button" id="BtnSave_ApprovePay" class="btn btn-success btn-sm col-2">Approve</button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+</div>

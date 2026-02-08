@@ -1,0 +1,237 @@
+[
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Tax/VatIncoming/index.php",
+    "oldString": "} else {\n    $var4 = substr(($_SERVER['REQUEST_URI']), 0, 25);\n    $var2 = substr(($_SERVER['REQUEST_URI']), 35);\n    $var5 = $var4 . $var2;\n    $var6 = decode($var5);\n\n    $TabWindow = $var6['detail_1'];",
+    "newString": "} else {\n    $TabWindow = $_GET['detail_1'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Tax/VatTransaction/index.php",
+    "oldString": "} else {\n    $var4 = substr(($_SERVER['REQUEST_URI']), 0, 25);\n    $var2 = substr(($_SERVER['REQUEST_URI']), 35);\n    $var5 = $var4 . $var2;\n    $var6 = decode($var5);\n\n    $TabWindow = $var6['detail_1'];",
+    "newString": "} else {\n    $TabWindow = $_GET['detail_1'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Tax/VatTransaction/TransactionList/NewTransaction/AddNew.php",
+    "oldString": "} else {\n    $var4 = substr(($_SERVER['REQUEST_URI']), 0, 25);\n    $var2 = substr(($_SERVER['REQUEST_URI']), 35);\n    $var5 = $var4 . $var2;\n    $var6 = decode($var5);\n    $TabWindow = $var6['detail_1'];\n    $IdTaxPphHd = $var6['detail_2'];",
+    "newString": "} else {\n    $TabWindow = $_GET['detail_1'];\n    $IdTaxPphHd = $_GET['detail_2'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Tax/VatTransaction/TransactionList/NewTransaction/AddNumber.php",
+    "oldString": "} else {\n    $var4 = substr(($_SERVER['REQUEST_URI']), 0, 25);\n    $var2 = substr(($_SERVER['REQUEST_URI']), 35);\n    $var5 = $var4 . $var2;\n    $var6 = decode($var5);\n    $TabWindow = $var6['detail_1'];",
+    "newString": "} else {\n    $TabWindow = $_GET['detail_1'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Tax/PphMix/Transaksi/NewTransaction/AddNew.php",
+    "oldString": "} else {\n    $var4 = substr(($_SERVER['REQUEST_URI']), 0, 25);\n    $var2 = substr(($_SERVER['REQUEST_URI']), 35);\n    $var5 = $var4 . $var2;\n    $var6 = decode($var5);\n    $TabWindow = $var6['detail_1'];\n    $IdTaxPphHd = $var6['detail_2'];",
+    "newString": "} else {\n    $TabWindow = $_GET['detail_1'];\n    $IdTaxPphHd = $_GET['detail_2'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Tax/PphMix/Transaksi/NewTransaction/AddNumbers.php",
+    "oldString": "} else {\n    $var4 = substr(($_SERVER['REQUEST_URI']), 0, 25);\n    $var2 = substr(($_SERVER['REQUEST_URI']), 35);\n    $var5 = $var4 . $var2;\n    $var6 = decode($var5);\n    $TabWindow = $var6['detail_1'];",
+    "newString": "} else {\n    $TabWindow = $_GET['detail_1'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Tax/PphMix - Copas/index.php",
+    "oldString": "} else {\n    $var4 = substr(($_SERVER['REQUEST_URI']), 0, 25);\n    $var2 = substr(($_SERVER['REQUEST_URI']), 35);\n    $var5 = $var4 . $var2;\n    $var6 = decode($var5);\n\n    $TabWindow = $var6['detail_1'];",
+    "newString": "} else {\n    $TabWindow = $_GET['detail_1'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Tax/PphMix - Copas/Transaksi/NewTransaction/AddNew.php",
+    "oldString": "} else {\n    $var4 = substr(($_SERVER['REQUEST_URI']), 0, 25);\n    $var2 = substr(($_SERVER['REQUEST_URI']), 35);\n    $var5 = $var4 . $var2;\n    $var6 = decode($var5);\n    $TabWindow = $var6['detail_1'];\n    $IdTaxPphHd = $var6['detail_2'];",
+    "newString": "} else {\n    $TabWindow = $_GET['detail_1'];\n    $IdTaxPphHd = $_GET['detail_2'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Tax/PphMix - Copas/Transaksi/NewTransaction/AddNumbers.php",
+    "oldString": "} else {\n    $var4 = substr(($_SERVER['REQUEST_URI']), 0, 25);\n    $var2 = substr(($_SERVER['REQUEST_URI']), 35);\n    $var5 = $var4 . $var2;\n    $var6 = decode($var5);\n    $TabWindow = $var6['detail_1'];",
+    "newString": "} else {\n    $TabWindow = $_GET['detail_1'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/ToDoList/Task/index.php",
+    "oldString": "if ($BackFromTask) {\n    \n    include 'Function/DatePendek.php';\n\n\n    //memotong request url depan\n    $var4 = substr(($_SERVER['REQUEST_URI']), 0, 25);\n    //echo 'var4 = '.$var4.'<br>';\n\n    //memotong REQUEST_URI belakang\n    $var2 = substr(($_SERVER['REQUEST_URI']), 35);\n    //echo 'var2 = '.$var2.'<br>';\n\n    //menggabungkan url\n    $var5 = $var4 . $var2;\n    //echo 'var5 = '.$var5.'<br>';\t\n\n    //untuk mendecode url yang di enrypsi\n    $var6 = decode($var5);\n\n    $IdTaskHd = $var6['detail_1'];\n    $IdPoHd_cek = $var6['detail_3'];\n    $IdPoHd = substr($IdPoHd_cek, 0, 18);\n    $JenisTransaksi = $var6['detail_2'];",
+    "newString": "if ($BackFromTask) {\n    \n    include 'Function/DatePendek.php';\n\n    $IdTaskHd = $_GET['detail_1'];\n    $IdPoHd_cek = $_GET['detail_3'];\n    $IdPoHd = substr($IdPoHd_cek, 0, 18);\n    $JenisTransaksi = $_GET['detail_2'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/AssetManagement/OnSiteRequest/index.php",
+    "oldString": "} else {\n    $var4 = substr(($_SERVER['REQUEST_URI']), 0, 25);\n    $var2 = substr(($_SERVER['REQUEST_URI']), 35);\n    $var5 = $var4 . $var2;\n    $var6 = decode($var5);\n\n    $TabWindow = $var6['detail_1'];",
+    "newString": "} else {\n    $TabWindow = $_GET['detail_1'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/AssetManagement/OnSiteRequest/ProsesRequest/index.php",
+    "oldString": "} else {\n    $var4 = substr(($_SERVER['REQUEST_URI']), 0, 25);\n    $var2 = substr(($_SERVER['REQUEST_URI']), 35);\n    $var5 = $var4 . $var2;\n    $var6 = decode($var5);\n\n    $IdOnsiteReq = $var6['detail_1'];\n    $TabWindow = $var6['detail_2'];",
+    "newString": "} else {\n    $IdOnsiteReq = $_GET['detail_1'];\n    $TabWindow = $_GET['detail_2'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Project/ProjectPurchaseOrder/MandorBorong/MandorPerProject/index.php",
+    "oldString": "} else {\n    //memotong request url depan\n    $var4 = substr(($_SERVER['REQUEST_URI']), 0, 25);\n    //echo 'var4 = '.$var4.'<br>';\n\n    //memotong REQUEST_URI belakang\n    $var2 = substr(($_SERVER['REQUEST_URI']), 35);\n    //echo 'var2 = '.$var2.'<br>';\n\n    //menggabungkan url\n    $var5 = $var4 . $var2;\n    //echo 'var5 = '.$var5.'<br>';\t\n\n    //untuk mendecode url yang di enrypsi\n    $var6 = decode($var5);\n\n    $IdProjectDefault = $var6['detail_1'];\n    $TabWindow = $var6['detail_2'];",
+    "newString": "} else {\n    $IdProjectDefault = $_GET['detail_1'];\n    $TabWindow = $_GET['detail_2'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Payroll/PayrollPerProject/index.php",
+    "oldString": "} else {\n    //memotong request url depan\n    $var4 = substr(($_SERVER['REQUEST_URI']), 0, 25);\n    //echo 'var4 = '.$var4.'<br>';\n\n    //memotong REQUEST_URI belakang\n    $var2 = substr(($_SERVER['REQUEST_URI']), 35);\n    //echo 'var2 = '.$var2.'<br>';\n\n    //menggabungkan url\n    $var5 = $var4 . $var2;\n    //echo 'var5 = '.$var5.'<br>';\t\n\n    //untuk mendecode url yang di enrypsi\n    $var6 = decode($var5);\n\n    $IdProjectDefault = $var6['detail_1'];",
+    "newString": "} else {\n    $IdProjectDefault = $_GET['detail_1'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Payroll/PayrollPerProject/LoanManagement/index.php",
+    "oldString": "} else {\n    $var4 = substr(($_SERVER['REQUEST_URI']), 0, 25);\n    $var2 = substr(($_SERVER['REQUEST_URI']), 35);\n    $var5 = $var4 . $var2;\n    $var6 = decode($var5);\n\n    $IdProjectDefault = $var6['detail_1'];",
+    "newString": "} else {\n    $IdProjectDefault = $_GET['detail_1'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Payroll/PayrollPerProject/MasterData/index.php",
+    "oldString": "} else {\n    //memotong request url depan\n    $var4 = substr(($_SERVER['REQUEST_URI']), 0, 25);\n    //echo 'var4 = '.$var4.'<br>';\n\n    //memotong REQUEST_URI belakang\n    $var2 = substr(($_SERVER['REQUEST_URI']), 35);\n    //echo 'var2 = '.$var2.'<br>';\n\n    //menggabungkan url\n    $var5 = $var4 . $var2;\n    //echo 'var5 = '.$var5.'<br>';\t\n\n    //untuk mendecode url yang di enrypsi\n    $var6 = decode($var5);\n\n    $IdProjectDefault = $var6['detail_1'];\n    $TabWindow = $var6['detail_2'];",
+    "newString": "} else {\n    $IdProjectDefault = $_GET['detail_1'];\n    $TabWindow = $_GET['detail_2'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Payroll/PayrollPerProject/Attendance/index.php",
+    "oldString": "} else {\n    $var4 = substr(($_SERVER['REQUEST_URI']), 0, 25);\n    $var2 = substr(($_SERVER['REQUEST_URI']), 35);\n    $var5 = $var4 . $var2;\n    $var6 = decode($var5);\n\n    $IdProjectDefault = $var6['detail_1'];",
+    "newString": "} else {\n    $IdProjectDefault = $_GET['detail_1'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Payroll/PayrollPerProject/MasterData/DetailEmpData/index.php",
+    "oldString": "} else {\n    include('Function/DatePendek.php');\n    //memotong request url depan\n    $var4 = substr(($_SERVER['REQUEST_URI']), 0, 25);\n    //echo 'var4 = '.$var4.'<br>';\n\n    //memotong REQUEST_URI belakang\n    $var2 = substr(($_SERVER['REQUEST_URI']), 35);\n    //echo 'var2 = '.$var2.'<br>';\n\n    //menggabungkan url\n    $var5 = $var4 . $var2;\n    //echo 'var5 = '.$var5.'<br>';\t\n\n    //untuk mendecode url yang di enrypsi\n    $var6 = decode($var5);\n\n    $IdEmployee = $var6['detail_1'];\n    $IdProjectDefault = $var6['detail_2'];\n    $NmEmployee = $var6['detail_3'];\n    $TabWindow = $var6['detail_4'];",
+    "newString": "} else {\n    include('Function/DatePendek.php');\n    $IdEmployee = $_GET['detail_1'];\n    $IdProjectDefault = $_GET['detail_2'];\n    $NmEmployee = $_GET['detail_3'];\n    $TabWindow = $_GET['detail_4'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Payroll/PayrollPerProject/Adjustment/AdjustmentDetail/index.php",
+    "oldString": "} else {\n    $var4 = substr(($_SERVER['REQUEST_URI']), 0, 25);\n    $var2 = substr(($_SERVER['REQUEST_URI']), 35);\n    $var5 = $var4 . $var2;\n    $var6 = decode($var5);\n\n    $IdProjectDefault = $var6['detail_1'];\n    $IdHd = $var6['detail_2'];\n    $AsalBack = $var6['detail_3'];",
+    "newString": "} else {\n    $IdProjectDefault = $_GET['detail_1'];\n    $IdHd = $_GET['detail_2'];\n    $AsalBack = $_GET['detail_3'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Payroll/PayrollPerProject/PayrollManagement/index.php",
+    "oldString": "} else {\n    $var4 = substr(($_SERVER['REQUEST_URI']), 0, 25);\n    $var2 = substr(($_SERVER['REQUEST_URI']), 35);\n    $var5 = $var4 . $var2;\n    $var6 = decode($var5);\n\n    $IdProjectDefault = $var6['detail_1'];\n    $TabWindow = $var6['detail_2'];",
+    "newString": "} else {\n    $IdProjectDefault = $_GET['detail_1'];\n    $TabWindow = $_GET['detail_2'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Payroll/PayrollPerProject/LoanManagement/DetailLoan/index.php",
+    "oldString": "} else {\n    \n    $var4 = substr(($_SERVER['REQUEST_URI']), 0, 25);\n    $var2 = substr(($_SERVER['REQUEST_URI']), 35);\n    $var5 = $var4 . $var2;\n    $var6 = decode($var5);\n\n    //default\n    $IdProjectDefault = $var6['detail_1'];\n    $IdEmpLoan = $var6['detail_2'];",
+    "newString": "} else {\n    //default\n    $IdProjectDefault = $_GET['detail_1'];\n    $IdEmpLoan = $_GET['detail_2'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Project/ProjectProgress/Work/WorkPerProject/index.php",
+    "oldString": "        //memotong request url depan\n        $var4 = substr(($_SERVER['REQUEST_URI']),0,25);\n        //echo 'var4 = '.$var4.'<br>';\n        \n        //memotong REQUEST_URI belakang\n        $var2 = substr(($_SERVER['REQUEST_URI']),35);\n        //echo 'var2 = '.$var2.'<br>';\n        \n        //menggabungkan url\n        $var5 = $var4.$var2;\n        //echo 'var5 = '.$var5.'<br>';\t\n        \n        //untuk mendecode url yang di enrypsi\n        $var6=decode($var5);\n\n        $IdProjectDefault = $var6['detail_1'];\n        $TabWindow = $var6['detail_2'];",
+    "newString": "        $IdProjectDefault = $_GET['detail_1'];\n        $TabWindow = $_GET['detail_2'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Project/ProjectList/ProjectDetail/index.php",
+    "oldString": "        //memotong request url depan\n        $var4 = substr(($_SERVER['REQUEST_URI']),0,29);\n        //echo 'var4 = '.$var4.'<br>';\n        \n        //memotong REQUEST_URI belakang\n        $var2 = substr(($_SERVER['REQUEST_URI']),39);\n        //echo 'var2 = '.$var2.'<br>';\n        \n        //menggabungkan url\n        $var5 = $var4.$var2;\n        //echo 'var5 = '.$var5.'<br>';\t\n        \n        //untuk mendecode url yang di enrypsi\n        $var6=decode($var5);\n\n        $IdProject = $var6['detail_1'];",
+    "newString": "        $IdProject = $_GET['detail_1'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Project/ProjectProgress/Work/WorkPerProject/Realisasi/SetupRealisasi/index.php",
+    "oldString": "        //memotong request url depan\n        $var4 = substr(($_SERVER['REQUEST_URI']),0,25);\n        //echo 'var4 = '.$var4.'<br>';\n        \n        //memotong REQUEST_URI belakang\n        $var2 = substr(($_SERVER['REQUEST_URI']),35);\n        //echo 'var2 = '.$var2.'<br>';\n        \n        //menggabungkan url\n        $var5 = $var4.$var2;\n        //echo 'var5 = '.$var5.'<br>';\t\n        \n        //untuk mendecode url yang di enrypsi\n        $var6=decode($var5);\n\n        $IdProjectDefault = $var6['detail_1'];\n        $IdTrRealisasiHd = $var6['detail_2'];\n        $TabWindow = $var6['detail_3'];\n        $IdProjectBqHd = $var6['detail_4'];",
+    "newString": "        $IdProjectDefault = $_GET['detail_1'];\n        $IdTrRealisasiHd = $_GET['detail_2'];\n        $TabWindow = $_GET['detail_3'];\n        $IdProjectBqHd = $_GET['detail_4'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Project/ProjectProgress/Work/WorkPerProject/Pengajuan/SetupPengajuan/index.php",
+    "oldString": "        //memotong request url depan\n        $var4 = substr(($_SERVER['REQUEST_URI']),0,25);\n        //echo 'var4 = '.$var4.'<br>';\n        \n        //memotong REQUEST_URI belakang\n        $var2 = substr(($_SERVER['REQUEST_URI']),35);\n        //echo 'var2 = '.$var2.'<br>';\n        \n        //menggabungkan url\n        $var5 = $var4.$var2;\n        //echo 'var5 = '.$var5.'<br>';\t\n        \n        //untuk mendecode url yang di enrypsi\n        $var6=decode($var5);\n\n        $IdProjectDefault = $var6['detail_1'];\n        $IdTrPengajuanHd = $var6['detail_2'];\n        $TabWindow = $var6['detail_3'];\n        $IdProjectBqHd = $var6['detail_4'];",
+    "newString": "        $IdProjectDefault = $_GET['detail_1'];\n        $IdTrPengajuanHd = $_GET['detail_2'];\n        $TabWindow = $_GET['detail_3'];\n        $IdProjectBqHd = $_GET['detail_4'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Project/ProjectProperties/ProjectBillOfQuantity/SetupBq/index.php",
+    "oldString": "        //memotong request url depan\n        $var4 = substr(($_SERVER['REQUEST_URI']),0,25);\n        //echo 'var4 = '.$var4.'<br>';\n        \n        //memotong REQUEST_URI belakang\n        $var2 = substr(($_SERVER['REQUEST_URI']),35);\n        //echo 'var2 = '.$var2.'<br>';\n        \n        //menggabungkan url\n        $var5 = $var4.$var2;\n        //echo 'var5 = '.$var5.'<br>';\t\n        \n        //untuk mendecode url yang di enrypsi\n        $var6=decode($var5);\n\n        $IdProject = $var6['detail_1'];\n        $IdProjectBqHd = $var6['detail_2'];",
+    "newString": "        $IdProject = $_GET['detail_1'];\n        $IdProjectBqHd = $_GET['detail_2'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Project/ProjectProperties/Scheduling/Setup/index.php",
+    "oldString": "        //memotong request url depan\n        $var4 = substr(($_SERVER['REQUEST_URI']),0,25);\n        //echo 'var4 = '.$var4.'<br>';\n        \n        //memotong REQUEST_URI belakang\n        $var2 = substr(($_SERVER['REQUEST_URI']),35);\n        //echo 'var2 = '.$var2.'<br>';\n        \n        //menggabungkan url\n        $var5 = $var4.$var2;\n        //echo 'var5 = '.$var5.'<br>';\t\n        \n        //untuk mendecode url yang di enrypsi\n        $var6=decode($var5);\n\n        $IdProject = $var6['detail_1'];\n        $IdSchHd = $var6['detail_2'];",
+    "newString": "        $IdProject = $_GET['detail_1'];\n        $IdSchHd = $_GET['detail_2'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Payroll/PayrollPerProject/SelfRegistration/index.php",
+    "oldString": "<?php\nsession_start();\n\ninclude '../../../../Function/Enkripsi/function.php';\ninclude '../../../../Connection/DbaConnection.php';\n$var4 = substr(($_SERVER['REQUEST_URI']), 0, 25);\n$var2 = substr(($_SERVER['REQUEST_URI']), 35);\n$var5 = $var4 . $var2;\n$var6 = decode($var5);\n\n$IdProjectDefault = $var6['detail_1'];",
+    "newString": "<?php\nsession_start();\n\ninclude '../../../../Connection/DbaConnection.php';\n$IdProjectDefault = $_GET['detail_1'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Payroll/PayrollPerProject/Transaksi/OvertimeReq/index.php",
+    "oldString": "} else {\n    $var4 = substr(($_SERVER['REQUEST_URI']), 0, 25);\n    $var2 = substr(($_SERVER['REQUEST_URI']), 35);\n    $var5 = $var4 . $var2;\n    $var6 = decode($var5);\n\n    $IdProjectDefault = $var6['detail_1'];\n    $TabWindow = $var6['detail_2'];",
+    "newString": "} else {\n    $IdProjectDefault = $_GET['detail_1'];\n    $TabWindow = $_GET['detail_2'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Payroll/PayrollPerProject/Transaksi/EmpTransfer/index.php",
+    "oldString": "} else {\n    include \"Function/DatePendek.php\";\n\n    //memotong request url depan\n    $var4 = substr(($_SERVER['REQUEST_URI']), 0, 25);\n    //echo 'var4 = '.$var4.'<br>';\n\n    //memotong REQUEST_URI belakang\n    $var2 = substr(($_SERVER['REQUEST_URI']), 35);\n    //echo 'var2 = '.$var2.'<br>';\n\n    //menggabungkan url\n    $var5 = $var4 . $var2;\n    //echo 'var5 = '.$var5.'<br>';\t\n\n    //untuk mendecode url yang di enrypsi\n    $var6 = decode($var5);\n\n    $IdProjectDefault = $var6['detail_1'];",
+    "newString": "} else {\n    include \"Function/DatePendek.php\";\n\n    $IdProjectDefault = $_GET['detail_1'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Project/ProjectPurchaseOrder/MandorBorong/MandorPerProject/Final/NewOpname/index.php",
+    "oldString": "    include('Function/DatePendek.php');\n\n    $var4 = substr(($_SERVER['REQUEST_URI']), 0, 25);\n    $var2 = substr(($_SERVER['REQUEST_URI']), 35);\n\n    $var5 = $var4 . $var2;\n    $var6 = decode($var5);\n\n    $IdOpnameBawaan = $var6['detail_1'];",
+    "newString": "    include('Function/DatePendek.php');\n\n    $IdOpnameBawaan = $_GET['detail_1'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Payroll/PayrollPerProject/Transaksi/OvertimeReq/Transaction/DetailTransaksi/index.php",
+    "oldString": "} else {\n    $var4 = substr(($_SERVER['REQUEST_URI']), 0, 25);\n    $var2 = substr(($_SERVER['REQUEST_URI']), 35);\n    $var5 = $var4 . $var2;\n    $var6 = decode($var5);\n\n    $IdProjectDefault = $var6['detail_1'];\n    $TabWindow = $var6['detail_2'];\n    $LastId = $var6['detail_3'];",
+    "newString": "} else {\n    $IdProjectDefault = $_GET['detail_1'];\n    $TabWindow = $_GET['detail_2'];\n    $LastId = $_GET['detail_3'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Payroll/PayrollPerProject/SelfRegistration/indexUtama.php",
+    "oldString": "} else {\n    $var4 = substr(($_SERVER['REQUEST_URI']), 0, 25);\n    $var2 = substr(($_SERVER['REQUEST_URI']), 35);\n    $var5 = $var4 . $var2;\n    $var6 = decode($var5);\n    $IdProjectDefault = $var6['detail_1'];",
+    "newString": "} else {\n    $IdProjectDefault = $_GET['detail_1'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Project/Dashboard/Rap/1000/DetailAcwp1000.php",
+    "oldString": "    <?php\n    $var4 = substr(($_SERVER['REQUEST_URI']), 0, 25);\n    $var2 = substr(($_SERVER['REQUEST_URI']), 35);\n    $var5 = $var4 . $var2;\n    $var6 = decode($var5);\n\n    $IdProjectIndex = $var6['detail_1'];",
+    "newString": "    <?php\n    $IdProjectIndex = $_GET['detail_1'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Project/ProjectProgress/Work/WorkPerProject/PengajuanKeOwner/SetupPengajuanKeOwner/index.php",
+    "oldString": "        //memotong request url depan\n        $var4 = substr(($_SERVER['REQUEST_URI']),0,25);\n        //echo 'var4 = '.$var4.'<br>';\n        \n        //memotong REQUEST_URI belakang\n        $var2 = substr(($_SERVER['REQUEST_URI']),35);\n        //echo 'var2 = '.$var2.'<br>';\n        \n        //menggabungkan url\n        $var5 = $var4.$var2;\n        //echo 'var5 = '.$var5.'<br>';\t\n        \n        //untuk mendecode url yang di enrypsi\n        $var6=decode($var5);\n\n        $IdProjectDefault = $var6['detail_1'];\n        $IdTrPengajuanHd = $var6['detail_2'];\n        $TabWindow = $var6['detail_3'];\n        $IdProjectBqHd = $var6['detail_4'];",
+    "newString": "        $IdProjectDefault = $_GET['detail_1'];\n        $IdTrPengajuanHd = $_GET['detail_2'];\n        $TabWindow = $_GET['detail_3'];\n        $IdProjectBqHd = $_GET['detail_4'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Project/ProjectLogistik/LogistikPerProject/PenerimaanMaterial/AddNew.php",
+    "oldString": "} else {\n    $var4 = substr(($_SERVER['REQUEST_URI']), 0, 25);\n    $var2 = substr(($_SERVER['REQUEST_URI']), 35);\n    $var5 = $var4 . $var2;\n    $var6 = decode($var5);\n    $IdProject = $var6['detail_1'];\n    $TabWindow = $var6['detail_2'];\n    $IdTaskHd = $var6['detail_5'];",
+    "newString": "} else {\n    $IdProject = $_GET['detail_1'];\n    $TabWindow = $_GET['detail_2'];\n    $IdTaskHd = $_GET['detail_5'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Project/ProjectLogistik/LogistikPerProject/PenerimaanAlat/AddNumbers.php",
+    "oldString": "} else {\n    $var4 = substr(($_SERVER['REQUEST_URI']), 0, 25);\n    $var2 = substr(($_SERVER['REQUEST_URI']), 35);\n    $var5 = $var4 . $var2;\n    $var6 = decode($var5);\n    $IdProject = $var6['detail_1'];\n    $TabWindow = $var6['detail_2'];\n    $IdTaskHd = $var6['detail_5'];",
+    "newString": "} else {\n    $IdProject = $_GET['detail_1'];\n    $TabWindow = $_GET['detail_2'];\n    $IdTaskHd = $_GET['detail_5'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Project/ProjectLogistik/LogistikPerProject/PenerimaanMaterial/EditNew.php",
+    "oldString": "} else {\n    $var4 = substr(($_SERVER['REQUEST_URI']), 0, 25);\n    $var2 = substr(($_SERVER['REQUEST_URI']), 35);\n    $var5 = $var4 . $var2;\n    $var6 = decode($var5);\n    $IdProject = $var6['detail_1'];\n    $TabWindow = $var6['detail_2'];\n    $IdTaskHd = $var6['detail_5'];\n    $IdGrHd = $var6['detail_6'];",
+    "newString": "} else {\n    $IdProject = $_GET['detail_1'];\n    $TabWindow = $_GET['detail_2'];\n    $IdTaskHd = $_GET['detail_5'];\n    $IdGrHd = $_GET['detail_6'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Project/ProjectLogistik/LogistikPerProject/ReturPemakaian/AddNewRetur.php",
+    "oldString": "} else {\n    $var4 = substr(($_SERVER['REQUEST_URI']), 0, 25);\n    $var2 = substr(($_SERVER['REQUEST_URI']), 35);\n    $var5 = $var4 . $var2;\n    $var6 = decode($var5);\n\n    $IdProject = $var6['detail_1'];\n    $TabWindow = $var6['detail_2'];\n    $IdTaskHd = $var6['detail_5'];\n    $IdReturPemakaianHd = $var6['detail_6'];",
+    "newString": "} else {\n    $IdProject = $_GET['detail_1'];\n    $TabWindow = $_GET['detail_2'];\n    $IdTaskHd = $_GET['detail_5'];\n    $IdReturPemakaianHd = $_GET['detail_6'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Project/ProjectLogistik/LogistikPerProject/ReturPemakaian/AddNumbers.php",
+    "oldString": "} else {\n    $var4 = substr(($_SERVER['REQUEST_URI']), 0, 25);\n    $var2 = substr(($_SERVER['REQUEST_URI']), 35);\n    $var5 = $var4 . $var2;\n    $var6 = decode($var5);\n    $IdProject = $var6['detail_1'];\n    $TabWindow = $var6['detail_2'];\n    $IdTaskHd = $var6['detail_5'];",
+    "newString": "} else {\n    $IdProject = $_GET['detail_1'];\n    $TabWindow = $_GET['detail_2'];\n    $IdTaskHd = $_GET['detail_5'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Project/ProjectPurchaseOrder/Material/MaterialPerProject/Sales/Setup/index.php",
+    "oldString": "} else {\n    \n    $var4 = substr(($_SERVER['REQUEST_URI']), 0, 25);\n    $var2 = substr(($_SERVER['REQUEST_URI']), 35);\n    $var5 = $var4 . $var2;\n    $var6 = decode($var5);\n\n    //default\n    $PakaiRap = $var6['detail_3'];\n    $TabWindow = $var6['detail_2'];\n\n    //content\n    $IdDraftHd = $var6['detail_1'];",
+    "newString": "} else {\n    //default\n    $PakaiRap = $_GET['detail_3'];\n    $TabWindow = $_GET['detail_2'];\n\n    //content\n    $IdDraftHd = $_GET['detail_1'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Project/ProjectPurchaseOrder/Alat/AlatPerProject/Maintain/Setup/index.php",
+    "oldString": "    //memotong request url depan\n    $var4 = substr(($_SERVER['REQUEST_URI']), 0, 25);\n    //echo 'var4 = '.$var4.'<br>';\n\n    //memotong REQUEST_URI belakang\n    $var2 = substr(($_SERVER['REQUEST_URI']), 35);\n    //echo 'var2 = '.$var2.'<br>';\n\n    //menggabungkan url\n    $var5 = $var4 . $var2;\n    //echo 'var5 = '.$var5.'<br>';\t\n\n    //untuk mendecode url yang di enrypsi\n    $var6 = decode($var5);\n\n    $IdSpkAlatbeliHd  = $var6['detail_1'];\n    $Asal = $var6['detail_2'];\n    $IdProjectDefault = $var6['detail_3'];\n    $TabWindow = $var6['detail_4'];",
+    "newString": "    $IdSpkAlatbeliHd  = $_GET['detail_1'];\n    $Asal = $_GET['detail_2'];\n    $IdProjectDefault = $_GET['detail_3'];\n    $TabWindow = $_GET['detail_4'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Project/ProjectPurchaseOrder/Alat/AlatPerProject/PoBeliAlat/Setup/index.php",
+    "oldString": "} else {\n    \n    include 'Function/DatePendek.php';\n\n    $var4 = substr(($_SERVER['REQUEST_URI']), 0, 25);\n    $var2 = substr(($_SERVER['REQUEST_URI']), 35);\n    $var5 = $var4 . $var2;\n    $var6 = decode($var5);\n\n    $IdSpkAlatbeliHd = $var6['detail_1'];\n    $Asal = $var6['detail_2'];\n    $IdProjectDefault = $var6['detail_3'];\n    $TabWindow = $var6['detail_4'];",
+    "newString": "} else {\n    \n    include 'Function/DatePendek.php';\n\n    $IdSpkAlatbeliHd = $_GET['detail_1'];\n    $Asal = $_GET['detail_2'];\n    $IdProjectDefault = $_GET['detail_3'];\n    $TabWindow = $_GET['detail_4'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Project/ProjectPurchaseOrder/Alat/AlatPerProject/PoSewaALat/Setup/index.php",
+    "oldString": "} else {\n    \n    include 'Function/DatePendek.php';\n\n    $var4 = substr(($_SERVER['REQUEST_URI']), 0, 25);\n    $var2 = substr(($_SERVER['REQUEST_URI']), 35);\n    $var5 = $var4 . $var2;\n    $var6 = decode($var5);\n\n    $IdSpkSewaAlatHd = $var6['detail_1'];\n    $Asal = $var6['detail_2'];\n    $IdProjectDefault = $var6['detail_3'];\n    $TabWindow = $var6['detail_4'];",
+    "newString": "} else {\n    \n    include 'Function/DatePendek.php';\n\n    $IdSpkSewaAlatHd = $_GET['detail_1'];\n    $Asal = $_GET['detail_2'];\n    $IdProjectDefault = $_GET['detail_3'];\n    $TabWindow = $_GET['detail_4'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Project/ProjectPurchaseOrder/Alat/AlatPerProject/PoBeliAlat/Monitoring/index.php",
+    "oldString": "} else {\n    \n    include 'Function/DatePendek.php';\n\n    //memotong request url depan\n    $var4 = substr(($_SERVER['REQUEST_URI']), 0, 25);\n    $var2 = substr(($_SERVER['REQUEST_URI']), 35);\n    $var5 = $var4 . $var2;\n    $var6 = decode($var5);\n\n    $IdSpkAlatbeliHd = $var6['detail_1'];\n    $IdProjectDefault = $var6['detail_2'];\n    $AsalTransaksi = $var6['detail_3'];\n    $IdTaskHd = $var6['detail_4'];\n    $TabWindow = $var6['detail_5'];\n    $PajakTujuanBack = $var6['detail_6'];",
+    "newString": "} else {\n    \n    include 'Function/DatePendek.php';\n\n    $IdSpkAlatbeliHd = $_GET['detail_1'];\n    $IdProjectDefault = $_GET['detail_2'];\n    $AsalTransaksi = $_GET['detail_3'];\n    $IdTaskHd = $_GET['detail_4'];\n    $TabWindow = $_GET['detail_5'];\n    $PajakTujuanBack = $_GET['detail_6'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Project/ProjectPurchaseOrder/Alat/AlatPerProject/Maintain/Monitoring/index.php",
+    "oldString": "} else {\n    \n    include 'Function/DatePendek.php';\n\n    $var4 = substr(($_SERVER['REQUEST_URI']), 0, 25);\n    $var2 = substr(($_SERVER['REQUEST_URI']), 35);\n    $var5 = $var4 . $var2;\n    $var6 = decode($var5);\n\n    $IdSpkAlatbeliHd = $var6['detail_1'];\n    $IdProjectDefault = $var6['detail_2'];\n    $AsalTransaksi = $var6['detail_3'];\n    $IdTaskHd = $var6['detail_4'];\n    $TabWindow = $var6['detail_5'];\n    $PajakTujuanBack = $var6['detail_6'];",
+    "newString": "} else {\n    \n    include 'Function/DatePendek.php';\n\n    $IdSpkAlatbeliHd = $_GET['detail_1'];\n    $IdProjectDefault = $_GET['detail_2'];\n    $AsalTransaksi = $_GET['detail_3'];\n    $IdTaskHd = $_GET['detail_4'];\n    $TabWindow = $_GET['detail_5'];\n    $PajakTujuanBack = $_GET['detail_6'];"
+  },
+  {
+    "filePath": "/home/julianto/Work/vuk/vuk-erp/Pages/Project/ProjectPurchaseOrder/Material/MaterialPerProject/Po/CreateNewPo/index.php",
+    "oldString": "} else {\n    //memotong request url depan\n    $var4 = substr(($_SERVER['REQUEST_URI']), 0, 25);\n    //echo 'var4 = '.$var4.'<br>';\n\n    //memotong REQUEST_URI belakang\n    $var2 = substr(($_SERVER['REQUEST_URI']), 35);\n    //echo 'var2 = '.$var2.'<br>';\n\n    //menggabungkan url\n    $var5 = $var4 . $var2;\n    //echo 'var5 = '.$var5.'<br>';\t\n\n    //untuk mendecode url yang di enrypsi\n    $var6 = decode($var5);\n\n    $IdProject = $var6['detail_1'];\n    $KdMsCoaProjectHd = $var6['detail_2'];\n    $IdPoHd = $var6['detail_3'];",
+    "newString": "} else {\n    $IdProject = $_GET['detail_1'];\n    $KdMsCoaProjectHd = $_GET['detail_2'];\n    $IdPoHd = $_GET['detail_3'];"
+  }
+]

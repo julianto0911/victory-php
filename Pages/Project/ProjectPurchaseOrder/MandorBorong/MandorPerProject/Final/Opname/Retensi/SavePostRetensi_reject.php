@@ -1,0 +1,206 @@
+<?php
+session_start();
+$UserId = $_SESSION['UserId'];
+$UserName = $_SESSION['UserName'];
+$IdUserLevel = $_SESSION['IdUserLevel'];
+$IdSysUserLoc = $_SESSION['IdSysUserLoc'];
+
+$IdMenu = $_SESSION['IdMenu'];
+$ValidasiAccess = $_SESSION['ValidasiAccess'];
+$ValidasiInput = $_SESSION['ValidasiInput'];
+$ValidasiPost = $_SESSION['ValidasiPost'];
+$ValidasiApprove = $_SESSION['ValidasiApprove'];
+
+$IdProjectAccess = $_SESSION['IdProjectAccess'];
+$MyIdDivision = $_SESSION['MyIdDivision'];
+$IdUserLevel = $_SESSION['IdUserLevel'];
+$MyIdJabatan  = $IdUserLevel;
+
+include('../../../../../../../../Connection/DbaConnection.php');
+include('../../../../../../../../Library/inc.session.php');
+include('../../../../../../../../Function/DateToIndo.php');
+include('../../../../../../../../Function/TglMysql_Vuk.php');
+include('../../../../../../../../Function/Enkripsi/function.php');
+include('../../../../../../../../Function/DatePendek.php');
+//include '../../../../../../../Function/NotifTelegramTest.php';
+
+
+date_default_timezone_set('Asia/Jakarta');
+
+
+//default
+$IdProjectDefault = mysqli_real_escape_string($koneksi, trim($_POST['IdProjectDefault_FormPostRetensi']));
+$IdSpkUpahHd = mysqli_real_escape_string($koneksi, trim($_POST['IdSpkUpahHd_FormPostRetensi']));
+
+//header
+$IdOpnameUpahHd_FormPost = mysqli_real_escape_string($koneksi, trim($_POST['IdOpnameUpahHd_FormPostRetensi']));
+$CatatanHd_FormPostRetensi = mysqli_real_escape_string($koneksi, trim($_POST['CatatanHd_FormPostRetensi']));
+$TotalBayarNetto = mysqli_real_escape_string($koneksi, trim($_POST['TotalBayarNetto']));
+$AlasanPenolakanPosting = mysqli_real_escape_string($koneksi, trim($_POST['AlasanPenolakanPosting_FormPostRetensi']));
+$IdTaskHd_FormPost = mysqli_real_escape_string($koneksi, trim($_POST['IdTaskHd_FormPostRetensi']));
+
+
+
+if ($TotalBayarNetto != 'undefined') {
+    //hanya proses dari task
+    if ($IdTaskHd_FormPost != 0) {
+        //cek task apa masih tersedia
+        $q9 = mysqli_query($koneksi, "SELECT
+                                    StatusTaskHd
+                                FROM
+                                    tr_task_hd
+                                WHERE
+                                    IdTaskHd = '" . $IdTaskHd_FormPost . "' AND
+                                    IdProject =  '" . $IdProjectDefault . "'         
+                            ");
+        $data_q9 = mysqli_fetch_assoc($q9);
+        $StatusTaskHd = $data_q9['StatusTaskHd'];
+        if ($StatusTaskHd == 'a') {
+            if ($AlasanPenolakanPosting != '') {
+                $AlasanPenolakanPosting_insert = '[REJECT] ' . $AlasanPenolakanPosting;
+
+                //mengecek status tr_opname_upah_hd == d
+                $q1 = mysqli_query($koneksi, "SELECT
+                                                    StatusOpnameUpahHd
+                                                FROM
+                                                    tr_opname_upah_hd
+                                                WHERE
+                                                    IdOpnameUpahHd = '" . $IdOpnameUpahHd_FormPost . "' AND
+                                                    IdSpkUpahHd = '" . $IdSpkUpahHd . "' 
+                                                ");
+
+                $data_q1 = mysqli_fetch_array($q1);
+                $StatusOpnameUpahHd = $data_q1['StatusOpnameUpahHd'];
+
+                if ($StatusOpnameUpahHd == 'd') {
+                    //update tr_opname_upah_hd d --> a
+                    $q2 = mysqli_query($koneksi, "UPDATE
+                                                            tr_opname_upah_hd
+                                                        SET
+                                                            StatusOpnameUpahHd = 'a',
+                                                            InputBy = '" . $UserId . "', 
+                                                            InputDate = now()
+                                                        WHERE
+                                                            StatusOpnameUpahHd = 'd' AND
+                                                            IdOpnameUpahHd = '" . $IdOpnameUpahHd_FormPost . "' AND
+                                                            IdSpkUpahHd = '" . $IdSpkUpahHd . "' 
+                                                    ");
+                    if ($q2) {
+                        //menutup task
+                        $q3 = mysqli_query($koneksi, "UPDATE
+                                                                tr_task_hd
+                                                            SET
+                                                                StatusTaskHd = 'c',
+                                                                DoneBy = '" . $UserId . "',
+                                                                DoneDate = now()
+                                                            WHERE
+                                                                StatusTaskHd = 'a' AND
+                                                                IdTaskHd  = '" . $IdTaskHd_FormPost . "' AND
+                                                                NoTransaksi = '" . $IdSpkUpahHd . "'
+                                                        ");
+                        if ($q3) {
+                            //memnuat task_dt
+                            $q4 = mysqli_query($koneksi, "INSERT INTO
+                                                                tr_task_dt
+                                                                    (IdTaskHd, KetTaskDt)
+                                                                    VALUES
+                                                                    ('" . $IdTaskHd_FormPost . "', '" . $AlasanPenolakanPosting_insert . "')
+                                                                ");
+
+                            if ($q4) {
+                                ob_start();
+                                include "../View_OpnameUpah.php";
+                                $html = ob_get_contents();
+                                ob_end_clean();
+
+                                $response = array(
+                                    'status' => 'sukses',
+                                    'pesan' => '<i class="fa-regular fa-circle-check text-success"></i> Transaksi terakhir @ ' . date("Y-m-d H:i:s") . ' : <br>
+                                                        Retensi SPK Upah No ' . $IdOpnameUpahHd_FormPost . ' Untuk SPK No ' . $IdSpkUpahHd . ' berhasil ditolak. Saat ini opname sudah kembali ke Project QS untuk dihapus/diperbaiki',
+                                    'html' => $html
+                                );
+                            } else {
+                                $gagal_q3 = mysqli_query($koneksi, "UPDATE
+                                                                        tr_task_hd
+                                                                    SET
+                                                                        StatusTaskHd = 'a',
+                                                                        DoneBy = null,
+                                                                        DoneDate = null
+                                                                    WHERE
+                                                                        StatusTaskHd = 'c' AND
+                                                                        IdTaskHd  = '" . $IdTaskHd_FormPost . "' AND
+                                                                        NoTransaksi = '" . $IdSpkUpahHd . "'
+                                                                ");
+
+                                $gagal_q2 = mysqli_query($koneksi, "UPDATE
+                                                                        tr_opname_upah_hd
+                                                                    SET
+                                                                        StatusOpnameUpahHd = 'd',
+                                                                        PostBy = '" . $UserId . "', 
+                                                                        PostDate = now()
+                                                                    WHERE
+                                                                        StatusOpnameUpahHd = 'a' AND
+                                                                        IdOpnameUpahHd = '" . $IdOpnameUpahHd_FormPost . "' AND
+                                                                        IdSpkUpahHd = '" . $IdSpkUpahHd . "' 
+                                                                ");
+                                $response = array(
+                                    'status' => 'gagal',
+                                    'pesan' => '<i class="icon fas fa-exclamation-triangle"></i> Approval gagal, Silahkan ulangi kembali!',
+                                );
+                            }
+                        } else {
+                            $gagal_q2 = mysqli_query($koneksi, "UPDATE
+                                                                        tr_opname_upah_hd
+                                                                    SET
+                                                                        StatusOpnameUpahHd = 'd',
+                                                                        PostBy = '" . $UserId . "', 
+                                                                        PostDate = now()
+                                                                    WHERE
+                                                                        StatusOpnameUpahHd = 'a' AND
+                                                                        IdOpnameUpahHd = '" . $IdOpnameUpahHd_FormPost . "' AND
+                                                                        IdSpkUpahHd = '" . $IdSpkUpahHd . "' 
+                                                                ");
+                            $response = array(
+                                'status' => 'gagal',
+                                'pesan' => '<i class="icon fas fa-exclamation-triangle"></i> Approval gagal, Silahkan ulangi kembali!',
+                            );
+                        }
+                    } else {
+                        $response = array(
+                            'status' => 'gagal',
+                            'pesan' => '<i class="icon fas fa-exclamation-triangle"></i> Approval gagal Silahkan ulangi kembali !',
+                        );
+                    }
+                } else {
+                    $response = array(
+                        'status' => 'gagal',
+                        'pesan' => '<i class="icon fas fa-exclamation-triangle"></i> Approval gagal karena status sudah berubah !',
+                    );
+                }
+            } else {
+                $response = array(
+                    'status' => 'gagal',
+                    'pesan' => '<i class="icon fas fa-exclamation-triangle"></i> Alasan penolakan harus diisi !',
+                );
+            }
+        } else {
+            $response = array(
+                'status' => 'gagal',
+                'pesan' => '<i class="icon fas fa-exclamation-triangle fa-beat"></i> Task nomor ' . $IdTaskHd_FormPost . ' sudah tidak aktif lagi.. silahkan refresh browser dan kembali ke task list',
+            );
+        }
+    } else {
+        $response = array(
+            'status' => 'gagal',
+            'pesan' => '<i class="icon fas fa-exclamation-triangle fa-beat"></i> Silahkan proses transaksi ini melalui task yang tersedia pada my task !',
+        );
+    }
+} else {
+    $response = array(
+        'status' => 'gagal',
+        'pesan' => '<i class="icon fas fa-exclamation-triangle"></i> Silahkan lihat detail dulu !',
+    );
+}
+
+
+echo json_encode($response);

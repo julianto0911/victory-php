@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inflow Process Flowchart</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-left: 4px solid #3498db;
+            padding-left: 15px;
+        }
+        .status-info {
+            background-color: #ecf0f1;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+        }
+        .status-info h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        .status-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .status-item {
+            background-color: white;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+        }
+        .status-item strong {
+            color: #e74c3c;
+            font-size: 1.1em;
+        }
+        .process-section {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 30px;
+        }
+        .process-item {
+            background-color: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 4px solid #27ae60;
+        }
+        .process-item h4 {
+            margin-top: 0;
+            color: #27ae60;
+        }
+        .process-item ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        .mermaid {
+            text-align: center;
+            margin: 30px 0;
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        .note {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Inflow Process Flowchart</h1>
+        
+        <div class="status-info">
+            <h3>Status Flow</h3>
+            <div class="status-list">
+                <div class="status-item">
+                    <strong>a</strong> = Open (Initial state)
+                </div>
+                <div class="status-item">
+                    <strong>g</strong> = Saved
+                </div>
+                <div class="status-item">
+                    <strong>b</strong> = Submitted
+                </div>
+                <div class="status-item">
+                    <strong>c</strong> = Voucher Issued
+                </div>
+                <div class="status-item">
+                    <strong>d</strong> = On Payment
+                </div>
+                <div class="status-item">
+                    <strong>e</strong> = Completed
+                </div>
+            </div>
+        </div>
+
+        <div class="status-info">
+            <h3>Transaction Types</h3>
+            <div class="status-list">
+                <div class="status-item">
+                    <strong>C</strong> = From Customer
+                </div>
+                <div class="status-item">
+                    <strong>V</strong> = From Vendor/Supplier
+                </div>
+                <div class="status-item">
+                    <strong>O</strong> = From Other
+                </div>
+            </div>
+        </div>
+
+        <h2>Process Flowchart</h2>
+        <div class="mermaid">
+flowchart TD
+    Start([Start: Create New Inflow]) --> SelectType{Select Transaction Type}
+    
+    SelectType -->|Customer| TypeC[C: From Customer]
+    SelectType -->|Vendor| TypeV[V: From Vendor]
+    SelectType -->|Other| TypeO[O: From Other]
+    
+    TypeC --> CreateHeader[Create tr_ncb_hd<br/>Status: 'a' Open]
+    TypeV --> CreateHeader
+    TypeO --> CreateHeader
+    
+    CreateHeader --> SelectSource[Select Source:<br/>- Cash/Bank Account<br/>- Vendor/Customer<br/>- Transaction Date<br/>- Internal Memo]
+    
+    SelectSource --> LoadInvoices[Load Available Invoices<br/>Based on Selected Vendor/Customer]
+    
+    LoadInvoices --> SelectInvoices{Select Invoices<br/>to Pay}
+    
+    SelectInvoices --> EnterAmounts[Enter Payment Amounts<br/>for Each Invoice]
+    
+    EnterAmounts --> CalculateTotal[Calculate Total Amount]
+    
+    CalculateTotal --> CheckTotal{Total > 0?}
+    
+    CheckTotal -->|No| Error1[Error: Total must be > 0]
+    Error1 --> EnterAmounts
+    
+    CheckTotal -->|Yes| SaveAction{User Action}
+    
+    SaveAction -->|Save| SaveProcess[SAVE Process]
+    SaveAction -->|Submit| SubmitProcess[SUBMIT Process]
+    SaveAction -->|Reset| ResetProcess[RESET Process]
+    
+    %% SAVE Process
+    SaveProcess --> SaveValidate{Status = 'a' or 'g'?}
+    SaveValidate -->|No| Error2[Error: Invalid Status]
+    SaveValidate -->|Yes| SaveDetails[Save Invoice Details<br/>to tr_ncb_dt]
+    
+    SaveDetails --> SaveHeader{Current Status?}
+    SaveHeader -->|'a' Open| UpdateToSaved[Update tr_ncb_hd<br/>Status: 'a' → 'g' Saved<br/>Save: CashBank, Supplier,<br/>Total, Date, Memo]
+    SaveHeader -->|'g' Saved| UpdateSaved[Update tr_ncb_hd<br/>Status: 'g' Saved<br/>Update: CashBank, Supplier,<br/>Total, Date, Memo]
+    
+    UpdateToSaved --> SaveSuccess[Save Success<br/>Status: 'g' Saved]
+    UpdateSaved --> SaveSuccess
+    SaveSuccess --> ViewPage[Return to View Page]
+    
+    %% RESET Process
+    ResetProcess --> ResetValidate{Status = 'g'?}
+    ResetValidate -->|No| Error3[Error: Can only reset<br/>when Saved]
+    ResetValidate -->|Yes| DeleteDetails[Delete all tr_ncb_dt<br/>records]
+    
+    DeleteDetails --> ResetHeader[Update tr_ncb_hd<br/>Status: 'g' → 'a' Open<br/>Clear: Total, CashBank,<br/>Supplier, Memo]
+    
+    ResetHeader --> ResetSuccess[Reset Success<br/>Status: 'a' Open]
+    ResetSuccess --> ViewPage
+    
+    %% SUBMIT Process
+    SubmitProcess --> SubmitValidate{Status = 'g'?}
+    SubmitValidate -->|No| Error4[Error: Must be Saved<br/>before Submit]
+    SubmitValidate -->|Yes| UpdateDetails[Update Invoice Details<br/>in tr_ncb_dt]
+    
+    UpdateDetails --> SubmitHeader[Update tr_ncb_hd<br/>Status: 'g' → 'b' Submitted<br/>Update: Total, CashBank,<br/>Supplier, Date, Memo]
+    
+    SubmitHeader --> SubmitSuccess[Submit Success<br/>Status: 'b' Submitted]
+    SubmitSuccess --> ViewPage
+    
+    %% After Submission
+    ViewPage --> CheckStatus{Check Status}
+    
+    CheckStatus -->|'a' Open| EditMode[Edit Mode:<br/>- Can modify all fields<br/>- Can Save or Reset]
+    CheckStatus -->|'g' Saved| EditMode2[Edit Mode:<br/>- Can modify all fields<br/>- Can Save, Submit, or Reset]
+    CheckStatus -->|'b' Submitted| SubmittedMode[Submitted Mode:<br/>- Read-only<br/>- Can Unsubmit<br/>- Can Issue Voucher]
+    CheckStatus -->|'c' Voucher Issued| VoucherMode[Voucher Issued Mode:<br/>- Read-only<br/>- Can Add Payment<br/>- Can Reopen]
+    CheckStatus -->|'d' On Payment| PaymentMode[Payment Mode:<br/>- Can Add Payment<br/>- Can Post Payment<br/>- Can Delete Payment]
+    CheckStatus -->|'e' Completed| CompletedMode[Completed Mode:<br/>- Read-only<br/>- Final State]
+    
+    EditMode --> SaveAction
+    EditMode2 --> SaveAction
+    
+    %% Unsubmit Process
+    SubmittedMode --> UnsubmitAction{User Action}
+    UnsubmitAction -->|Unsubmit| UnsubmitProcess[UNSUBMIT Process]
+    UnsubmitAction -->|Issue Voucher| IssueVoucher[Issue Voucher]
+    
+    UnsubmitProcess --> UnsubmitValidate{Status = 'b'?}
+    UnsubmitValidate -->|No| Error5[Error: Invalid Status]
+    UnsubmitValidate -->|Yes| UnsubmitUpdate[Update tr_ncb_hd<br/>Status: 'b' → 'g' Saved]
+    
+    UnsubmitUpdate --> UnsubmitSuccess[Unsubmit Success<br/>Status: 'g' Saved]
+    UnsubmitSuccess --> ViewPage
+    
+    %% Voucher Issuance
+    IssueVoucher --> VoucherProcess[Generate Voucher Number<br/>Update tr_ncb_hd<br/>Status: 'b' → 'c' Voucher Issued]
+    
+    VoucherProcess --> VoucherSuccess[Voucher Issued<br/>Status: 'c' Voucher Issued]
+    VoucherSuccess --> ViewPage
+    
+    %% Payment Process
+    VoucherMode --> AddPayment[Add Payment Record<br/>to tr_ncb_payment<br/>Status: 'c' → 'd' On Payment]
+    PaymentMode --> AddPayment
+    
+    AddPayment --> PaymentDetails[Enter Payment Details:<br/>- Payment Date<br/>- Reference Number<br/>- Payment Amount<br/>- Bank Charges<br/>- Rounding]
+    
+    PaymentDetails --> PostPayment{Post Payment?}
+    
+    PostPayment -->|Yes| PostPaymentProcess[POST PAYMENT Process]
+    PostPayment -->|No| ViewPage
+    PostPayment -->|Delete| DeletePayment[Delete Payment<br/>Update Status if needed]
+    
+    DeletePayment --> ViewPage
+    
+    PostPaymentProcess --> CheckFullPayment{Full Payment<br/>Completed?}
+    
+    CheckFullPayment -->|Yes| CompletePayment[Update tr_ncb_hd<br/>Status: 'd' → 'e' Completed<br/>Create GL Journal Entries]
+    CheckFullPayment -->|No| PartialPayment[Update tr_ncb_hd<br/>Status: 'd' On Payment<br/>Create GL Journal Entries]
+    
+    CompletePayment --> PaymentSuccess[Payment Posted<br/>Status: 'e' Completed]
+    PartialPayment --> PaymentSuccess2[Payment Posted<br/>Status: 'd' On Payment]
+    
+    PaymentSuccess --> ViewPage
+    PaymentSuccess2 --> ViewPage
+    
+    %% Reopen Process
+    VoucherMode --> ReopenAction{Reopen?}
+    ReopenAction -->|Yes| ReopenProcess[REOPEN Process]
+    
+    ReopenProcess --> ReopenValidate{Status = 'c'?}
+    ReopenValidate -->|No| Error6[Error: Can only reopen<br/>Voucher Issued]
+    ReopenValidate -->|Yes| ReopenUpdate[Update tr_ncb_hd<br/>Status: 'c' → 'b' Submitted<br/>Delete Payment Records]
+    
+    ReopenUpdate --> ReopenSuccess[Reopen Success<br/>Status: 'b' Submitted]
+    ReopenSuccess --> ViewPage
+    
+    CompletedMode --> End([End: Process Complete])
+    
+    style Start fill:#90EE90
+    style End fill:#FFB6C1
+    style SaveSuccess fill:#87CEEB
+    style SubmitSuccess fill:#87CEEB
+    style PaymentSuccess fill:#87CEEB
+    style PaymentSuccess2 fill:#87CEEB
+    style CompletePayment fill:#98FB98
+    style Error1 fill:#FFB6C1
+    style Error2 fill:#FFB6C1
+    style Error3 fill:#FFB6C1
+    style Error4 fill:#FFB6C1
+    style Error5 fill:#FFB6C1
+    style Error6 fill:#FFB6C1
+        </div>
+
+        <h2>Key Processes</h2>
+        <div class="process-section">
+            <div class="process-item">
+                <h4>1. SAVE Process</h4>
+                <ul>
+                    <li><strong>Allowed Status:</strong> 'a' (Open) or 'g' (Saved)</li>
+                    <li><strong>Action:</strong> Saves invoice details and updates header</li>
+                    <li><strong>Status Change:</strong> 'a' → 'g' or stays 'g'</li>
+                </ul>
+            </div>
+
+            <div class="process-item">
+                <h4>2. RESET Process</h4>
+                <ul>
+                    <li><strong>Allowed Status:</strong> 'g' (Saved)</li>
+                    <li><strong>Action:</strong> Deletes all invoice details and resets header</li>
+                    <li><strong>Status Change:</strong> 'g' → 'a'</li>
+                </ul>
+            </div>
+
+            <div class="process-item">
+                <h4>3. SUBMIT Process</h4>
+                <ul>
+                    <li><strong>Allowed Status:</strong> 'g' (Saved)</li>
+                    <li><strong>Action:</strong> Locks the transaction for voucher issuance</li>
+                    <li><strong>Status Change:</strong> 'g' → 'b'</li>
+                </ul>
+            </div>
+
+            <div class="process-item">
+                <h4>4. UNSUBMIT Process</h4>
+                <ul>
+                    <li><strong>Allowed Status:</strong> 'b' (Submitted)</li>
+                    <li><strong>Action:</strong> Returns transaction to editable state</li>
+                    <li><strong>Status Change:</strong> 'b' → 'g'</li>
+                </ul>
+            </div>
+
+            <div class="process-item">
+                <h4>5. Issue Voucher</h4>
+                <ul>
+                    <li><strong>Allowed Status:</strong> 'b' (Submitted)</li>
+                    <li><strong>Action:</strong> Generates voucher number</li>
+                    <li><strong>Status Change:</strong> 'b' → 'c'</li>
+                </ul>
+            </div>
+
+            <div class="process-item">
+                <h4>6. Add Payment</h4>
+                <ul>
+                    <li><strong>Allowed Status:</strong> 'c' (Voucher Issued) or 'd' (On Payment)</li>
+                    <li><strong>Action:</strong> Records payment information</li>
+                    <li><strong>Status Change:</strong> 'c' → 'd' (first payment)</li>
+                </ul>
+            </div>
+
+            <div class="process-item">
+                <h4>7. Post Payment</h4>
+                <ul>
+                    <li><strong>Allowed Status:</strong> 'd' (On Payment)</li>
+                    <li><strong>Action:</strong> Creates GL journal entries</li>
+                    <li><strong>Status Change:</strong> 'd' → 'e' (if full payment) or stays 'd' (if partial)</li>
+                </ul>
+            </div>
+
+            <div class="process-item">
+                <h4>8. REOPEN Process</h4>
+                <ul>
+                    <li><strong>Allowed Status:</strong> 'c' (Voucher Issued)</li>
+                    <li><strong>Action:</strong> Returns to submitted state, deletes payments</li>
+                    <li><strong>Status Change:</strong> 'c' → 'b'</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2>Database Tables</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Table Name</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>tr_ncb_hd</strong></td>
+                    <td>Header table (stores main transaction info)</td>
+                </tr>
+                <tr>
+                    <td><strong>tr_ncb_dt</strong></td>
+                    <td>Detail table (stores invoice payment details)</td>
+                </tr>
+                <tr>
+                    <td><strong>tr_ncb_payment</strong></td>
+                    <td>Payment table (stores payment records)</td>
+                </tr>
+                <tr>
+                    <td><strong>tr_gl_hd/dt</strong></td>
+                    <td>GL Journal tables (created when payment is posted)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="note">
+            <strong>Note:</strong> This flowchart shows the complete workflow of the Inflow process. Each status transition requires specific conditions to be met, and certain actions are only available in specific statuses.
+        </div>
+    </div>
+
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,84 @@
+<div id="Form_AddDoc" class="modal fade">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-info">
+                <h6 class="modal-title text-center w-100"><span id="ModalTitle_AddDoc"></span></h6>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="PesanError_AddDoc" class="callout callout-warning text-warning"></div>
+
+                <form autocomplete="off">
+                    <div class="card-body">
+                        <div class = 'row'>
+                            <div class="col-sm">
+                                <div class="form-group">
+                                    <label class="text-muted small">Employee ID</label>
+                                    <input type="text" class="form-control form-control" id="IdEmployee_FormAddDoc">
+                                </div>
+                            </div>
+                        </div>
+                        <div class = 'row'>
+                            <div class="col-sm">
+                                <div class="form-group">
+                                    <label class="text-muted small">Employee Name</label>
+                                    <input type="text" class="form-control form-control" id="NmEmployee_FormAddDoc">
+                                </div>
+                            </div>
+                        </div>
+                        <div class = 'row'>
+                            <div class="col-sm">
+                                <div class="form-group">
+                                    <label for="IdMsDoc_FormAddDoc" class="text-muted small">Document Type</label>
+                                    <select class="form-control select2"  id="IdMsDoc_FormAddDoc" required>  
+                                        <option value="" hidden selected disabled>Pilih</option>
+                                            <?php
+                                                $q1 = mysqli_query($koneksi, "SELECT IdMsDoc, NmMsDoc FROM ms_project_documentations WHERE StatusMsDoc = 'y' ORDER BY NmMsDoc");
+                                                    while ($data_q1 = mysqli_fetch_array($q1)) {
+                                                        $IdMsDoc = $data_q1['IdMsDoc'];
+                                                        $NmMsDoc = $data_q1['NmMsDoc'];
+                                                        echo "<option value=" . $IdMsDoc . ">" .$NmMsDoc. "</option>";
+                                                    }
+                                                ?>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm">
+                                <div class="form-group">
+                                    <label class="text-muted small">Upload Document</label>
+                                    <div class="input-group">
+                                        <div class="custom-file">
+                                            <input type="file" class="custom-file-input" id="Foto_FormAddDoc">
+                                            <label class="custom-file-label" for="Foto_FormAddDoc">Upload your document here</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <input type="number" id="IdProject_FormAddDoc" readonly hidden>
+                    
+
+                    <button type="reset" id="BtnReset_AddDoc"></button>
+
+                    <div class="modal-footer">
+                        <div id="Loading_AddDoc">
+                            <b class = 'small'><img src="<?php echo IMAGES_BASE_PATH; ?>/loader.gif" style="width: 70px; height: 30px;"></b>
+                        </div>
+
+                        <button type="button" id="BtnClose_AddDoc" class="btn btn-secondary btn-sm col-3" data-dismiss="modal">Cancel</button>
+                        <button type="button" id="BtnSave_AddDoc" class="btn bg-info btn-sm col-3">Upload</button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,233 @@
+<?php
+    session_start();
+    $UserId = $_SESSION['UserId'];
+    $UserName = $_SESSION['UserName'];
+    $IdUserLevel = $_SESSION['IdUserLevel'];
+    $IdSysUserLoc = $_SESSION['IdSysUserLoc'];
+
+    $IdMenu = $_SESSION['IdMenu'];
+    $ValidasiAccess = $_SESSION['ValidasiAccess'];
+    $ValidasiInput = $_SESSION['ValidasiInput'];
+    $ValidasiPost = $_SESSION['ValidasiPost'];
+    $ValidasiApprove = $_SESSION['ValidasiApprove'];
+
+    $IdProjectAccess = $_SESSION['IdProjectAccess'];
+    $MyIdDivision = $_SESSION['MyIdDivision'];
+    $IdUserLevel = $_SESSION['IdUserLevel'];
+    $MyIdJabatan  = $IdUserLevel;
+
+    include('../../../../../../../../Connection/DbaConnection.php');
+    include('../../../../../../../../Library/inc.session.php');
+    include('../../../../../../../../Function/DateToIndo.php');
+    include('../../../../../../../../Function/TglMysql_Vuk.php');
+    include('../../../../../../../../Function/Enkripsi/function.php');
+    include('../../../../../../../../Function/DatePendek.php');
+    include('../../../../../../../../Function/CompressImage.php');
+    
+    date_default_timezone_set('Asia/Jakarta');
+    
+
+    //default
+    $IdProjectDefault = mysqli_real_escape_string($koneksi, trim($_POST['IdProjectDefault_FormPostCreditNote'])); 
+    $IdSpkSubkonHd = mysqli_real_escape_string($koneksi, trim($_POST['IdSpkSubkonHd_DefaultFormPostCreditNote'])); 
+    $TabWindow = mysqli_real_escape_string($koneksi, trim($_POST['TabWindowDefault_FormPostCreditNote'])); 
+    $IdTaskHd = mysqli_real_escape_string($koneksi, trim($_POST['IdTaskHd_FormPostCreditNote'])); 
+
+    //content
+    $IdUpahCnDt_FormPostCreditNote = mysqli_real_escape_string($koneksi, trim($_POST['IdSubkonCnDt_FormPostCreditNote']));
+    $IdMandorCreditNote_FormPostCreditNote = mysqli_real_escape_string($koneksi, trim($_POST['IdSupplierCreditNote_FormPostCreditNote']));
+    $NmMandorCreditNote_FormPostCreditNote = mysqli_real_escape_string($koneksi, trim($_POST['NmSupplierCreditNote_FormPostCreditNote']));
+    $TotalUpahCnDt_FormPostCreditNoteKotor = mysqli_real_escape_string($koneksi, trim($_POST['TotalSubkonCnDt_FormPostCreditNote']));
+    $TotalUpahCnDt_FormPostCreditNote = preg_replace('/\D/','',$TotalUpahCnDt_FormPostCreditNoteKotor);
+    $AlasanTolak_FormPostCreditNote = mysqli_real_escape_string($koneksi, trim($_POST['AlasanTolak_FormPostCreditNote']));
+
+    //tele
+    $Tele = mysqli_query($koneksi, "SELECT
+                                        TelegramNotif,
+                                        ApiToken,
+                                        ChatId
+                                    FROM
+                                        tr_project_setting
+                                    WHERE
+                                        IdProject = '".$IdProjectDefault."'
+                                    ");
+    $DataTele = mysqli_fetch_assoc($Tele);
+    $TelegramNotif = $DataTele['TelegramNotif'];
+    
+    $ApiToken = $DataTele['ApiToken'];
+    $ChatId = $DataTele['ChatId'];
+
+    if($AlasanTolak_FormPostCreditNote != ''){
+        $AlasanTolak_Kata = '[REJECT ]'.$AlasanTolak_FormPostCreditNote;
+
+        if($IdTaskHd != 0){
+            //cek isi task
+            $q01 = mysqli_query($koneksi,"SELECT
+                                                KetTaskHd
+                                            FROM
+                                                tr_task_hd
+                                            WHERE
+                                                IdTaskHd = '".$IdTaskHd."' AND
+                                                StatusTaskHd = 'a'
+                                        ");
+            $ada_q01 = mysqli_num_rows($q01);
+
+            //task masih aktive
+            if($ada_q01 == 1){
+                //cek keterangan task
+                $data_q01 = mysqli_fetch_assoc($q01);
+                    $KetTaskHdDba = $data_q01['KetTaskHd'];
+                    $KetTaskHd = preg_replace('/\D/','',$KetTaskHdDba);
+
+                    if($KetTaskHd == $TotalUpahCnDt_FormPostCreditNote){
+                        //cek status == a
+                            $q1 = mysqli_query($koneksi, "SELECT
+                                                                StatusSubkonCnDt
+                                                            FROM
+                                                                tr_subkon_cn_dt
+                                                            WHERE
+                                                                IdSubkonCnDt  = '" . $IdUpahCnDt_FormPostCreditNote . "' AND
+                                                                IdSpkSubkonHd = '" . $IdSpkSubkonHd . "'       
+                                                        ");
+                            $data_q1 = mysqli_fetch_assoc($q1);
+                            $StatusSubkonCnDt = $data_q1['StatusSubkonCnDt'];
+
+                            if($StatusSubkonCnDt == 'a'){
+                                //menutup task
+                                    $q2 = mysqli_query($koneksi,"UPDATE
+                                                        tr_task_hd
+                                                    SET
+                                                        StatusTaskHd = 'c',
+                                                        DoneBy = '".$UserId."',
+                                                        DoneDate = now()
+                                                    WHERE
+                                                        StatusTaskHd = 'a' AND
+                                                        IdTaskHd = '".$IdTaskHd."'
+                                                ");
+                                    if($q2){
+                                        //MEMBERI KETERANGAN PADA TASK LAMA
+                                        $q3 = mysqli_query($koneksi,"INSERT INTO
+                                                                            tr_task_dt
+                                                                            (IdTaskHd, KetTaskDt)
+                                                                            VALUES
+                                                                            ('".$IdTaskHd."', '".$AlasanTolak_Kata."')
+                                                                        ");
+                                        if($q3){
+                                            //menghapus kasbon tr_subkon_cn_dt
+                                            $q4 = mysqli_query($koneksi,"DELETE FROM
+                                                                            tr_subkon_cn_dt
+                                                                        WHERE
+                                                                            IdSubkonCnDt = '".$IdUpahCnDt_FormPostCreditNote."' AND
+                                                                            IdSpkSubkonHd = '".$IdSpkSubkonHd."' AND
+                                                                            StatusSubkonCnDt = 'a'
+                                                                        ");
+                                            if($q4){
+                                                if($TelegramNotif == 'y'){
+                                                    $Pesan = '🤖 Pengajuan kasbon atas SPK Subkon No ['.$IdSpkSubkonHd.'] telah direject dan dihapus oleh ['.$UserName.']. Silahkan cek alasan penolakan pada Task List Monitoring.';
+                
+                                                    $data = [
+                                                    'chat_id' => $ChatId,
+                                                    'text' => $Pesan,
+                                                    ];
+                                                    $responseTele = file_get_contents("https://api.telegram.org/bot$ApiToken/sendMessage?" . http_build_query($data));
+                                                }
+                
+                                                ob_start();
+                                                include "../View_OpnameSubkon.php";
+                                                $html = ob_get_contents();
+                                                ob_end_clean();
+                    
+                                                $response = array(
+                                                    'status' => 'sukses',
+                                                    'pesan' => '<i class="fa-regular fa-circle-check text-success"></i> Transaksi terakhir @ '.date("Y-m-d H:i:s").' : <br>
+                                                                Pengajuan Credit Note untuk SPK Subkon No '.$IdSpkSubkonHd.' Sebesar '.$TotalUpahCnDt_FormPostCreditNoteKotor.' berhasil ditolak. Pengajuaan Kasbon telah dihapus. Notifikasi sudah dikirimkan ke telegram',
+                                                    'html' => $html
+                                                );
+                                            }
+                                            else {
+                                                $gagal_q2 = mysqli_query($koneksi,"UPDATE
+                                                                                    tr_task_hd
+                                                                                SET
+                                                                                    StatusTaskHd = 'a',
+                                                                                    DoneBy = null,
+                                                                                    DoneDate = null
+                                                                                WHERE
+                                                                                    StatusTaskHd = 'c' AND
+                                                                                    IdTaskHd = '".$IdTaskHd."'
+                                                                            ");
+                                                $gagal_q3 = mysqli_query($koneksi,"DELETE FROM
+                                                                                        tr_task_dt
+                                                                                    WHERE
+                                                                                        IdTaskHd = '".$IdTaskHd."' AND
+                                                                                        KetTaskDt = '".$AlasanTolak_Kata."'
+                                                                                    ");
+        
+                                                $response = array(
+                                                    'status' => 'gagal',
+                                                    'pesan' => '<i class="icon fas fa-exclamation-triangle fa-beat"></i> Transaksi gagal, silahkan ulangi kembali (Q4) !',
+                                                ); 
+                                            }
+                                        }
+                                        else {
+                                            $gagal_q1 = mysqli_query($koneksi,"UPDATE
+                                                                                    tr_task_hd
+                                                                                SET
+                                                                                    StatusTaskHd = 'a',
+                                                                                    DoneBy = null,
+                                                                                    DoneDate = null
+                                                                                WHERE
+                                                                                    StatusTaskHd = 'c' AND
+                                                                                    IdTaskHd = '".$IdTaskHd."'
+                                                                            ");
+        
+                                            $response = array(
+                                                'status' => 'gagal',
+                                                'pesan' => '<i class="icon fas fa-exclamation-triangle fa-beat"></i> Transaksi gagal, silahkan ulangi kembali (Q3) !',
+                                            ); 
+                                        }
+                                    }
+                                    else {
+                                        $response = array(
+                                            'status' => 'gagal',
+                                            'pesan' => '<i class="icon fas fa-exclamation-triangle fa-beat"></i> Transaksi gagal, silahkan ulangi kembali (Q2) !',
+                                        );
+                                    }
+                            }
+                            else {
+                                $response = array(
+                                    'status' => 'gagal',
+                                    'pesan' => '<i class="icon fas fa-exclamation-triangle fa-beat"></i> Reject CN gagal karena status CN ini sudah berubah. ',
+                                );
+                            }
+                        }
+                    else {
+                        $response = array(
+                            'status' => 'gagal',
+                            'pesan' => '<i class="icon fas fa-exclamation-triangle fa-beat"></i> Task yang anda pilih adalah yang sebesar Rp. '.number_format($KetTaskHd,0,',','.').'. Harap proses dengan jumlah CN yang sesuai. ',
+                        );
+                    }
+            }
+            else {
+                $response = array(
+                    'status' => 'gagal',
+                    'pesan' => '<i class="icon fas fa-exclamation-triangle fa-beat"></i> Respon untuk task ini gagal karena status task sudah close. Silahkan refesh browser anda !',
+                );
+            }
+        }
+        else {
+            $response = array(
+                'status' => 'gagal',
+                'pesan' => '<i class="icon fas fa-exclamation-triangle fa-beat"></i> Silahkan proses transaksi ini melalui task yang tersedia pada my task !',
+            );
+        }
+    }
+    else {
+        $response = array(
+            'status' => 'gagal',
+            'pesan' => '<i class="icon fas fa-exclamation-triangle fa-beat"></i> Alasan penolakan harus diisi !',
+        );
+    }
+
+    echo json_encode($response);
+
+?>

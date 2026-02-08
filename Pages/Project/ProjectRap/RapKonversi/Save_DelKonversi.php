@@ -1,0 +1,90 @@
+<?php
+    session_start();
+    //mengambil session login
+    $UserId = $_SESSION['UserId'];
+    $UserName = $_SESSION['UserName'];
+    $IdUserLevel = $_SESSION['IdUserLevel'];
+    $IdSysUserLoc = $_SESSION['IdSysUserLoc'];
+
+    $IdMenu = $_SESSION['IdMenu'];
+    $ValidasiAccess = $_SESSION['ValidasiAccess'];
+    $ValidasiInput = $_SESSION['ValidasiInput'];
+    $ValidasiPost = $_SESSION['ValidasiPost'];
+    $ValidasiApprove = $_SESSION['ValidasiApprove'];
+
+    include('../../../../Connection/DbaConnection.php');
+    include('../../../../Library/inc.session.php');
+    include('../../../../Function/DateToIndo.php');
+    include('../../../../Function/TglMysql_Vuk.php');
+    include('../../../../Function/Enkripsi/function.php');
+    
+    date_default_timezone_set('Asia/Jakarta');
+    
+
+    if(isset($_POST['CheckDulu_FormPost'])){
+        $IdProject_FormPost = mysqli_real_escape_string($koneksi, trim($_POST['IdProject_FormPost'])); 
+        $IdKonversi_FormPost = mysqli_real_escape_string($koneksi, trim($_POST['IdKonversi_FormPost'])); 
+        $IdTrRapHd_FormPost = mysqli_real_escape_string($koneksi, trim($_POST['IdTrRapHd_FormPost'])); 
+
+        //cek status
+            $q1 = mysqli_query($koneksi,"SELECT
+                                            StatusKonversi
+                                        FROM
+                                            tr_project_rap_konversi
+                                        WHERE
+                                            IdKonversi = '".$IdKonversi_FormPost."' AND
+                                            IdTrRapHd = '".$IdTrRapHd_FormPost."' AND
+                                            IdProject = '".$IdProject_FormPost."'     
+                                        ");
+
+            $data_q1 = mysqli_fetch_array($q1);
+            $StatusKonversi = $data_q1['StatusKonversi'];
+
+            if($StatusKonversi == 'a'){
+                //Delete tr_project_rap_konversi
+                $q2 = mysqli_query($koneksi, "DELETE FROM
+                                                    tr_project_rap_konversi
+                                                WHERE
+                                                    IdKonversi = '".$IdKonversi_FormPost."' AND
+                                                    IdTrRapHd = '".$IdTrRapHd_FormPost."' AND
+                                                    IdProject = '".$IdProject_FormPost."'  AND
+                                                    StatusKonversi = 'a'               
+                                            ");
+
+                if($q2){
+                    ob_start();
+                    include "View_RapKonversi.php";
+                    $html = ob_get_contents();
+                    ob_end_clean();
+                            
+                    $response = array(
+                            'status' => 'sukses',
+                            'pesan' => '<i class="fa-regular fa-circle-check text-success"></i> Transaksi terakhir @ '.date("Y-m-d H:i:s").' : <br>
+                            '.$IdKonversi_FormPost.' berhasil Dihapus. ',
+                            'html' => $html
+                    );
+                }
+                else{
+                    $response = array(
+                        'status' => 'gagal',
+                        'pesan' => '<i class="icon fas fa-exclamation-triangle"></i> Transaksi gagal, Silahkan ualangi kembali ',
+                    );
+                }
+            }
+            else{
+                $response = array(
+                    'status' => 'gagal',
+                    'pesan' => '<i class="icon fas fa-exclamation-triangle"></i> Transaksi gagal karena status transaksi ini sudah berubah, Silahkan ualangi kembali ',
+                );
+            }
+    }
+    else {
+        $response = array(
+            'status' => 'gagal',
+            'pesan' => '<i class="icon fas fa-exclamation-triangle"></i> Silahkan checklist pernyataan dulu ',
+        );
+    }
+
+    echo json_encode($response);
+
+?>
